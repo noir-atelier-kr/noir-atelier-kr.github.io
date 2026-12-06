@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://noir-atelier-kr.github.io/sitemap.xml
