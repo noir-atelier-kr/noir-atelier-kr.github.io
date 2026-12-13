@@ -18,12 +18,14 @@
   var NS = 'noiratelier-stat-k91x';
   var DAYKEY = (function () { try { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, ''); } catch (e) { return ''; } })();
   var NSD = NS + '-d' + DAYKEY;
-  var BOT_RE = /bot\b|crawl|spider|slurp|mediapartners|adsbot|bingpreview|yandex|baidu|duckduckbot|yeti|daumoa|daumcrawler|facebookexternalhit|kakaotalk-scrap|lighthouse|headlesschrome|phantomjs|puppeteer|playwright|google-inspectiontool|storebot-google|googleother|apis-google|feedfetcher-google|python-requests|go-http-client|google-read-aloud|duplexweb-google|google\s*web\s*light|google-safety|google-cloudvertexbot|page\s*speed|gtmetrix|pingdom|uptimerobot|gptbot|oai-searchbot|chatgpt-user|claudebot|anthropic-ai|perplexitybot|bytespider|semrush|ahrefs|mj12bot|dotbot|petalbot|applebot|amazonbot|meta-externalagent|node-fetch|axios|curl|wget|httpie|scrapy|selenium|webdriver/i;
+  var BOT_RE = /bot\b|crawl|spider|slurp|mediapartners|adsbot|bingpreview|yandex|baidu|duckduckbot|yeti|daumoa|daumcrawler|facebookexternalhit|kakaotalk-scrap|lighthouse|headless|phantom|puppeteer|playwright|google-inspectiontool|storebot-google|googleother|apis-google|feedfetcher-google|python-requests|go-http-client|google-read-aloud|duplexweb-google|google\s*web\s*light|google-safety|google-cloudvertexbot|page\s*speed|gtmetrix|pingdom|uptimerobot|gptbot|oai-searchbot|chatgpt-user|claudebot|anthropic-ai|perplexitybot|bytespider|semrush|ahrefs|mj12bot|dotbot|petalbot|applebot|amazonbot|meta-externalagent|node-fetch|axios|curl|wget|httpie|scrapy|selenium|webdriver/i;
   var BOT = (function () {
     try {
       if (navigator.webdriver === true) return true;
       if (window._phantom || window.callPhantom || window.__nightmare || window.__playwright) return true;
-      return BOT_RE.test(String(navigator.userAgent || ''));
+      var ua = String(navigator.userAgent || '');
+      if (!ua) return true;   /* UA 가 아예 없는 요청은 브라우저가 아니다 */
+      return BOT_RE.test(ua);
     } catch (e) { return false; }
   })();
   /* 2026-12-12 지은님: ?notrack=1 또는 vv_notrack 플래그가 있으면 통계를 아예 보내지 않는다 */
