@@ -6617,6 +6617,7 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
     var list = chkList(k);
     if(!list.length){ showToast('해당 상품이 없습니다'); return; }
     chkClose();
+    try{ if(typeof adminFold === 'function') adminFold(true); }catch(e){}
     state.mode = 'chk'; state.chkKey = k; state.chkTitle = def.t;
     state.q = ''; state.sGroup = null; state.sBrand = null;
     state.winter = false; state.holiday = false; state.week = false;
@@ -6629,7 +6630,7 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
     renderTabs(); renderCatMenu(); renderBrands(); renderQuick();
     grid.innerHTML = '<div class="empty"><div class="big">Check</div><p>' + esc(def.t) + '<br>' + list.length + '개를 불러오는 중입니다…</p></div>';
     updateLine();
-    try{ window.scrollTo({top: 0, behavior: 'auto'}); }catch(e){}
+    try{ var _cs = el('catalog'); if(_cs && _cs.scrollIntoView) _cs.scrollIntoView({block:'start'}); else window.scrollTo({top: 0, behavior: 'auto'}); }catch(e){}
     adminMsg('데이터 점검 · ' + def.t + ' — 목록을 불러오는 중…');
     chkResolve(list).then(function(items){
       if(state.mode !== 'chk' || state.chkKey !== k) return;
@@ -7100,6 +7101,10 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
       var sc = node.querySelector('.sc');
       d = String(sc ? sc.textContent : '').trim();
     }
+    if(!d && node.classList.contains('scard')){
+      var pno = node.querySelector('.p-no');
+      d = String(pno ? pno.textContent : '').replace(/^No\./i, '').trim();
+    }
     if(!d && id){
       var w = wish[wishIdx(id)];
       if(w && w.d) d = String(w.d);
@@ -7127,11 +7132,25 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
     var p = c.i ? (findLoaded(c.i) || wish[wishIdx(c.i)] || null) : null;
     var code = String((p && p.d) || c.d || '').trim();
     if(p && code && p.m && p.m.length) return Promise.resolve({ p: p, d: code, slug: p.x || '', k: (p.k == null ? null : p.k) });
-    if(!code) return Promise.resolve(null);
     function fallback(){ return p ? { p: p, d: code, slug: p.x || '', k: (p.k == null ? null : p.k) } : null; }
-    return resolveCode(code).then(function(r){
-      if(r) return { p: r.p, d: r.d, slug: r.slug, k: r.k };
-      return fallback();
+    if(code){
+      return resolveCode(code).then(function(r){
+        if(r) return { p: r.p, d: r.d, slug: r.slug, k: r.k };
+        return fallback();
+      }).catch(function(){ return fallback(); });
+    }
+    if(!c.i) return Promise.resolve(null);
+    return piLookup(c.i).then(function(loc){
+      if(!loc) return fallback();
+      return fetchJSON('data/c/' + loc[0] + '-' + loc[1] + '.json').then(function(list){
+        for(var i=0;i<list.length;i++){
+          if(String(list[i].i || '') === String(c.i)){
+            var item = list[i];
+            return { p: item, d: String(item.d || '').trim(), slug: loc[0], k: loc[1] };
+          }
+        }
+        return fallback();
+      });
     }).catch(function(){ return fallback(); });
   }
   function selDelete(){
