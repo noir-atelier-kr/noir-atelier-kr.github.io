@@ -3327,6 +3327,11 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
   }
   var weekChipEl = el('weekChip');
   if(weekChipEl) weekChipEl.addEventListener('click', function(){ setWeek(!state.week); });
+  /* 상품 링크(#/p/…)로 바로 들어와 목록을 거치지 않아도 칩에 건수가 뜨게, meta.json 이 오면 한 번 그린다 */
+  (function weekBoot(){
+    if(!META){ setTimeout(weekBoot, 300); return; }
+    renderQuick();
+  })();
   function reset(){
     state.items = []; state.page = 0; state.busy = false; state.done = false;
     grid.innerHTML = ''; sentinel.style.display = 'flex';
