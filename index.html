@@ -418,11 +418,11 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-so
 /* 2026-12-14 개선 #1: 상세 사진 영역 상단 [스크롤 보기] ↔ [■ 바둑판 모아보기 (N)] 토글.
    스크롤을 내리지 않고도 전체 컷을 3열 바둑판으로 한눈에 보고, 칸을 누르면 기존 확대 보기로 크게 연다. */
 .d-viewseg{display:inline-flex;gap:4px;flex:none;align-items:stretch}
-.dvs-b{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#8d8d8d;font:500 10px/1 system-ui,sans-serif;letter-spacing:.04em;border-radius:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dvs-b{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 11px;border:1px solid #ded7ca;background:#fff;color:#6f6a63;font:500 10px/1 system-ui,sans-serif;letter-spacing:.04em;border-radius:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .dvs-b .sq{font-size:8px;line-height:1;opacity:.85}
-.dvs-b b{margin-left:1px;padding-left:6px;border-left:1px solid var(--line);font-weight:600;font-size:9.5px;color:#a2a2a2;font-variant-numeric:tabular-nums}
-.dvs-b.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
-.dvs-b.on b{border-left-color:rgba(255,255,255,.32);color:#fff}
+.dvs-b b{margin-left:1px;padding-left:6px;border-left:1px solid #ded7ca;font-weight:600;font-size:9.5px;color:#8a857d;font-variant-numeric:tabular-nums}
+.dvs-b.on{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
+.dvs-b.on b{border-left-color:currentColor;color:var(--paper);opacity:.85}
 .d-stack.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#f2f2f2;max-width:960px;margin:0 auto}
 .d-stack.grid3 figure{aspect-ratio:var(--d-ar,3/4);max-width:none;margin:0}
 .d-stack.grid3 .ds-save{display:none}
