@@ -226,12 +226,16 @@ a{color:inherit;text-decoration:none}
 .quickbar{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:0 20px 10px;scrollbar-width:none}
 .quickbar::-webkit-scrollbar{display:none}
 .quickbar.hide{display:none}
-.chip.week-chip{display:inline-flex;align-items:center;border-color:var(--accent);color:#6b563b;background:#fff}
-.chip.week-chip .wk-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;flex:none}
-.chip.week-chip .n{margin-left:6px;padding-left:6px;border-left:1px solid #e3d9c8;color:#8a6f4c;font-size:9px;font-variant-numeric:tabular-nums}
-.chip.week-chip.active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:500}
-.chip.week-chip.active .n{color:rgba(255,255,255,.72);border-left-color:rgba(255,255,255,.3)}
-.chip.week-chip.active .wk-dot{background:#fff}
+/* 색은 각 사이트 테마 변수만 쓴다(테마의 !important 규칙보다 세게 잡아 두 사이트 모두 같은 모양).
+   켜짐 표시는 사이트 공통 클래스 .on 과 .active 를 함께 쓴다. */
+body .chip.week-chip{display:inline-flex;align-items:center;background:var(--paper) !important;border-color:var(--accent) !important;color:var(--ink) !important}
+body .chip.week-chip .wk-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent) !important;margin-right:6px;flex:none}
+body .chip.week-chip .n{margin-left:6px;padding-left:6px;border-left:1px solid var(--line) !important;color:var(--muted) !important;font-size:9px;font-variant-numeric:tabular-nums}
+body .chip.week-chip.active,body .chip.week-chip.on{background:var(--accent) !important;border-color:var(--accent) !important;color:var(--paper) !important;font-weight:600}
+body .chip.week-chip.active .n,body .chip.week-chip.on .n{color:var(--paper) !important;border-left-color:var(--line) !important;opacity:.85}
+body .chip.week-chip.active .wk-dot,body .chip.week-chip.on .wk-dot{background:var(--paper) !important}
+/* 카탈로그 머리 띠를 테마 배경색에 맞춘다 — 어두운 테마에서 흰 띠에 크림색 제목이 묻히던 문제 */
+body .cat-head{background:var(--bg) !important}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px;padding:20px 12px 28px;margin:0;list-style:none}
 .card{position:relative;text-align:left;padding:0;background:none;display:block;width:100%}
 .card .thumb{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f5f5f5}
@@ -3296,7 +3300,8 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
   function renderQuick(){
     var c = el('weekChip');
     if(!c) return;
-    if(state.week) c.classList.add('active'); else c.classList.remove('active');
+    c.classList.toggle('active', !!state.week);
+    c.classList.toggle('on', !!state.week);   /* 사이트 공통 켜짐 표시 클래스 */
     c.setAttribute('aria-pressed', state.week ? 'true' : 'false');
     var n = el('weekN');
     if(n) n.textContent = weekCount ? weekCount.toLocaleString('en-US') : '';
