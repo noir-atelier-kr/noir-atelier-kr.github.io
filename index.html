@@ -851,16 +851,10 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
 .daysep .dn{margin-left:auto;font-size:9.5px;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
 @media(min-width:900px){ .weekdays{padding:12px 0 1px} .daysep{padding:26px 0 2px} }
 
-/* ④ 모바일 첫 화면 — 같은 안내를 두 번 띄우지 않고 한 줄 링크로 */
+/* ④ 모바일 첫 화면 — 중간 카톡 안내 줄은 모바일에서 통째로 뺀다(상단 띠 문구와 겹치므로). 2026-12-15 지은님 지시 */
 .notice .nt-short{display:none}
 @media(max-width:768px){
-  .notice{padding:9px 14px;gap:10px;min-height:40px}
-  .notice .ni{width:22px;height:22px}
-  .notice .ni svg{width:12px;height:12px}
-  .notice .nt{display:none !important}
-  .notice .nt-short{display:block;font-size:11px;font-weight:500;letter-spacing:.01em;line-height:1.45;color:#171008;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .notice .nd{display:none}
-  .notice .na{display:none}
+  .notice{display:none}
   .hero-copy{padding:14px 22px 6px}
   .hero-copy h1{margin:10px 0 8px}
   .hero-copy p{margin:0 0 14px;line-height:1.6}
