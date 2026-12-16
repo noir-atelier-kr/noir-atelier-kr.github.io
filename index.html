@@ -3627,7 +3627,8 @@ body.promo-open .mbar{display:none}
     if(!META) return;
     if(state.week && state.weekBrand){
       el('catName').textContent = '● ' + state.weekBrand + ' 신상' + (state.weekDay ? ' · ' + weekDayLabel(state.weekDay) : '');
-      el('catCount').textContent = weekBrandCount(state.weekBrand, state.weekDay).toLocaleString('en-US') + ' items';
+      var wn = weekBrandCount(state.weekBrand, state.weekDay);
+      el('catCount').textContent = wn ? wn.toLocaleString('en-US') + ' items' : '';
       return;
     }
     el('catName').textContent = state.weekDay ? ('● 이번 주 신상 · ' + weekDayLabel(state.weekDay)) : '● 이번 주 신상';
