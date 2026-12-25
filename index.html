@@ -823,6 +823,12 @@ body{background:#0d0d10 !important;color:#f4efe6 !important;}
 footer,.ftr{background:#09090b !important;border-top-color:#272730 !important;}
 /* 2026-12-13: 공지 카드 배경은 #fff 고정인데 제목색이 --ink(크림 #f4efe6)라 제목이 보이지 않던 문제 — 다크 테마에서 카드 제목만 어둡게 */
 .notice .nt{color:#171008 !important}
+/* 2026-12-25 수리: 다크 테마에서 --ink가 크림(#f4efe6)으로 바뀌어, 흰 바탕인 첫 화면 hero의 '컬렉션 보기' 버튼과 검색 입력칸, 상세 상단 로고·검색·찜 아이콘이 흰 바탕에 묻히던 문제 */
+.hero-cta{background:#171008 !important;color:#f4efe6 !important;border-color:#171008 !important}
+.is-form input{color:#121212 !important}
+.is-form input::placeholder{color:#b2b2b2 !important}
+.d-hdr .logo,.d-hdr #dSearch,.d-hdr #dHeart{color:#121212 !important}
+.nf-btn{background:#fff !important;color:#121212 !important;border-color:#121212 !important}
 
 /* ===== 2026-12-19 개선 ②: 최근 본 상품·찜 «비우기» 확인 창 =====
    «비우기»를 누르면 바로 지우지 않고 몇 개를 비울지 한 번 더 묻는다(취소/비우기). 색은 테마 변수만 쓴다. */
