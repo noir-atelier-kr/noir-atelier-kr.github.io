@@ -76,12 +76,12 @@
   --line:#eaeaea; --line-soft:#f4f4f4; --accent:#9a7c54; --accent-soft:#f7f6f3;
   --kakao:#3c1e1e; --kakao-bg:#fee500;
   --radius:0px; --shadow:none; --shadow-lg:0 24px 64px rgba(0,0,0,.12);
-  --hdr:56px; --tn:33px;
+  --hdr:56px; --tn:33px; --sale:26px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 /* 앵커(#catalog 등)로 이동할 때 고정 헤더에 내용이 가리지 않게 한다 (2026-12-03 개선 #1) */
-html{scroll-padding-top:calc(var(--hdr) + var(--tn))}
+html{scroll-padding-top:calc(var(--hdr) + var(--tn) + var(--sale))}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.005em}
 img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -216,7 +216,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------------- catalog ---------------- */
 .catalog{margin-top:52px;padding-bottom:8px}
-.cat-head{position:sticky;top:calc(var(--hdr) + var(--tn));z-index:30;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);padding:16px 0 0}
+.cat-head{position:sticky;top:calc(var(--hdr) + var(--tn) + var(--sale));z-index:30;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);padding:16px 0 0}
 .cat-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 20px 14px}
 .cat-title h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;letter-spacing:.28em;margin:0;font-weight:500;text-transform:uppercase}
 .cat-title .c{font-size:9px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
@@ -604,6 +604,14 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-so
 @media(max-width:340px){.topnote{padding:0 8px;gap:6px;font-size:9.5px;letter-spacing:0}
   .topnote .tn-a{height:19px;padding:0 7px 0 5px;gap:3px;font-size:9px}
   .topnote .tn-a svg{width:10px;height:10px}}
+/* 2027-01-01 지은님 지시: '1월 9일까지 의류 10% 세일' 상단 배너 — 한국시간 2027-01-09 23:59:59 이후 자동 숨김 */
+.saletop{display:flex;align-items:center;justify-content:center;gap:8px;height:var(--sale);padding:0 12px;background:linear-gradient(90deg,#c39a2f,#f3d987 50%,#c39a2f);color:#17120a;
+  font-size:11px;font-weight:600;letter-spacing:.03em;line-height:1;white-space:nowrap;overflow:hidden;text-align:center}
+.saletop .st-tag{flex:none;display:inline-flex;align-items:center;height:16px;padding:0 6px;border:1px solid rgba(23,18,10,.55);border-radius:999px;
+  font-size:8px;font-weight:700;letter-spacing:.14em;text-indent:.14em}
+.saletop .st-t{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:340px){.saletop{font-size:10px;gap:6px;padding:0 8px}.saletop .st-tag{height:14px;font-size:7px;padding:0 5px}}
+@media(min-width:900px){.saletop{font-size:12px;letter-spacing:.06em}}
 .catmenu{display:flex;gap:20px;justify-content:center;align-items:center;padding:13px 16px;background:#fff;
   border-bottom:1px solid var(--line-soft);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .catmenu::-webkit-scrollbar{display:none}
@@ -743,7 +751,7 @@ body.wish-view.wish-catfold #subTabs{display:none}
 /* ---------------- 찜한 상품 한꺼번에 카톡 문의 ---------------- */
 .wishbar{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
 /* 상단 고정 헤더(공지 띠+로고+카테고리 줄) 아래에 붙어 있어, 스크롤해도 찜 목록 버튼이 헤더에 가리지 않게 한다 */
-.wishbar{position:sticky;top:calc(var(--hdr) + var(--tn) + 100px);z-index:25;scroll-margin-top:calc(var(--hdr) + var(--tn) + 100px)}
+.wishbar{position:sticky;top:calc(var(--hdr) + var(--tn) + var(--sale) + 100px);z-index:25;scroll-margin-top:calc(var(--hdr) + var(--tn) + var(--sale) + 100px)}
 .wishbar[hidden]{display:none}
 .wishbar{flex-wrap:wrap}
 .wishbar .wb-t{flex:1;min-width:0;font-size:10px;line-height:1.6;color:#8a8a8a;letter-spacing:.02em}
@@ -1252,6 +1260,8 @@ window.vividPushState = function(st, url){
 </script>
 
 <div class="topbar" id="topbar">
+<div class="saletop" id="saleTop" role="note" aria-label="1월 9일까지 의류 10% 세일"><span class="st-tag">SALE</span><span class="st-t">1월 9일까지 의류 10% 세일</span></div>
+<script>/* 1월 9일까지 의류 10% 세일 — 한국 시간 2027-01-09 23:59:59가 지나면 배너를 자동으로 숨긴다 */!function(){try{if(Date.now()>new Date('2027-01-09T23:59:59+09:00').getTime()){var e=document.getElementById('saleTop');e&&e.parentNode&&e.parentNode.removeChild(e);document.documentElement.style.setProperty('--sale','0px')}}catch(_){}}();</script>
 <a class="topnote" href="#" data-k="kakao">
   <span class="tn-dot"></span>
   <span class="tn-t" id="tnMsg">사이트에 없는 상품도 사진만 주시면 찾아드립니다</span>
