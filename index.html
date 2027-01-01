@@ -76,12 +76,12 @@
   --line:#eaeaea; --line-soft:#f4f4f4; --accent:#9a7c54; --accent-soft:#f7f6f3;
   --kakao:#3c1e1e; --kakao-bg:#fee500;
   --radius:0px; --shadow:none; --shadow-lg:0 24px 64px rgba(0,0,0,.12);
-  --hdr:56px; --tn:33px; --sale:26px;
+  --hdr:56px; --tn:33px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 /* 앵커(#catalog 등)로 이동할 때 고정 헤더에 내용이 가리지 않게 한다 (2026-12-03 개선 #1) */
-html{scroll-padding-top:calc(var(--hdr) + var(--tn) + var(--sale))}
+html{scroll-padding-top:calc(var(--hdr) + var(--tn))}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.005em}
 img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -216,7 +216,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------------- catalog ---------------- */
 .catalog{margin-top:52px;padding-bottom:8px}
-.cat-head{position:sticky;top:calc(var(--hdr) + var(--tn) + var(--sale));z-index:30;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);padding:16px 0 0}
+.cat-head{position:sticky;top:calc(var(--hdr) + var(--tn));z-index:30;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);padding:16px 0 0}
 .cat-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 20px 14px}
 .cat-title h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;letter-spacing:.28em;margin:0;font-weight:500;text-transform:uppercase}
 .cat-title .c{font-size:9px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
@@ -604,14 +604,31 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-so
 @media(max-width:340px){.topnote{padding:0 8px;gap:6px;font-size:9.5px;letter-spacing:0}
   .topnote .tn-a{height:19px;padding:0 7px 0 5px;gap:3px;font-size:9px}
   .topnote .tn-a svg{width:10px;height:10px}}
-/* 2027-01-01 지은님 지시: '1월 9일까지 의류 10% 세일' 상단 배너 — 한국시간 2027-01-09 23:59:59 이후 자동 숨김 */
-.saletop{display:flex;align-items:center;justify-content:center;gap:8px;height:var(--sale);padding:0 12px;background:linear-gradient(90deg,#c39a2f,#f3d987 50%,#c39a2f);color:#17120a;
-  font-size:11px;font-weight:600;letter-spacing:.03em;line-height:1;white-space:nowrap;overflow:hidden;text-align:center}
-.saletop .st-tag{flex:none;display:inline-flex;align-items:center;height:16px;padding:0 6px;border:1px solid rgba(23,18,10,.55);border-radius:999px;
-  font-size:8px;font-weight:700;letter-spacing:.14em;text-indent:.14em}
-.saletop .st-t{min-width:0;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:340px){.saletop{font-size:10px;gap:6px;padding:0 8px}.saletop .st-tag{height:14px;font-size:7px;padding:0 5px}}
-@media(min-width:900px){.saletop{font-size:12px;letter-spacing:.06em}}
+/* 2027-01-01 지은님 지시: '1월 9일까지 의류 10% 세일' 첫 화면 팝업 — 한국시간 2027-01-09 23:59:59 이후 자동 미노출 */
+.slp{position:fixed;inset:0;z-index:960;display:none;align-items:center;justify-content:center;padding:20px}
+.slp.on{display:flex;animation:slpFade .24s ease-out}
+.slp-dim{position:absolute;inset:0;background:rgba(4,4,6,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.slp-card{position:relative;width:min(340px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;outline:none;
+  background:linear-gradient(168deg,#1b1b20 0%,#0d0d10 100%);border:1px solid rgba(212,175,55,.55);box-shadow:0 28px 70px rgba(0,0,0,.8);
+  padding:30px 22px 18px;text-align:center;animation:slpCard .32s cubic-bezier(.22,.61,.36,1)}
+.slp-card:before,.slp-card:after{content:"";position:absolute;left:18px;right:18px;height:1px;pointer-events:none}
+.slp-card:before{top:10px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.75),transparent)}
+.slp-card:after{bottom:10px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.35),transparent)}
+.slp-k{margin:0;font-family:"Noto Sans KR",sans-serif;font-size:8.5px;letter-spacing:.4em;text-indent:.4em;color:#d4af37;text-transform:uppercase;font-weight:700}
+.slp-h{margin:12px 0 0;font-family:"Noto Serif KR",Georgia,serif;font-size:17px;line-height:1.75;color:#f4efe6;font-weight:400;word-break:keep-all;letter-spacing:.01em}
+.slp-h b{display:block;margin-top:2px;font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif;font-size:25px;letter-spacing:.01em;color:#ecd27f;font-weight:500;line-height:1.4}
+.slp-d{margin:10px 0 0;font-family:"Cormorant Garamond","Noto Sans KR",Georgia,serif;font-size:13px;letter-spacing:.18em;color:#b9ad97;font-weight:500}
+.slp-btns{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+.slp-btns button{font-family:inherit;cursor:pointer;width:100%}
+.slp-close{min-height:44px;padding:12px 14px;background:#d4af37;color:#14110a;border:1px solid rgba(240,216,120,.7);font-size:12px;font-weight:700;letter-spacing:.1em;text-indent:.1em}
+.slp-close:active{background:#f0d878}
+.slp-today{min-height:40px;padding:10px 12px;background:transparent;color:#b9ad97;border:1px solid rgba(212,175,55,.4);font-size:11px;font-weight:400;letter-spacing:.03em}
+.slp-today:active{background:rgba(212,175,55,.12)}
+@keyframes slpFade{from{opacity:0}to{opacity:1}}
+@keyframes slpCard{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:340px){.slp{padding:14px}.slp-card{padding:26px 16px 16px}.slp-h{font-size:15.5px}.slp-h b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.slp.on,.slp-card{animation:none}}
+body.slp-open{overflow:hidden}
 .catmenu{display:flex;gap:20px;justify-content:center;align-items:center;padding:13px 16px;background:#fff;
   border-bottom:1px solid var(--line-soft);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .catmenu::-webkit-scrollbar{display:none}
@@ -751,7 +768,7 @@ body.wish-view.wish-catfold #subTabs{display:none}
 /* ---------------- 찜한 상품 한꺼번에 카톡 문의 ---------------- */
 .wishbar{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
 /* 상단 고정 헤더(공지 띠+로고+카테고리 줄) 아래에 붙어 있어, 스크롤해도 찜 목록 버튼이 헤더에 가리지 않게 한다 */
-.wishbar{position:sticky;top:calc(var(--hdr) + var(--tn) + var(--sale) + 100px);z-index:25;scroll-margin-top:calc(var(--hdr) + var(--tn) + var(--sale) + 100px)}
+.wishbar{position:sticky;top:calc(var(--hdr) + var(--tn) + 100px);z-index:25;scroll-margin-top:calc(var(--hdr) + var(--tn) + 100px)}
 .wishbar[hidden]{display:none}
 .wishbar{flex-wrap:wrap}
 .wishbar .wb-t{flex:1;min-width:0;font-size:10px;line-height:1.6;color:#8a8a8a;letter-spacing:.02em}
@@ -1259,9 +1276,54 @@ window.vividPushState = function(st, url){
 };
 </script>
 
+<!-- 2027-01-01 지은님 지시: '1월 9일까지 의류 10% 세일' 첫 화면 팝업 (닫기 · 오늘 하루 보지 않기 · 한국시간 1/9 23:59:59 자동 종료) -->
+<div class="slp" id="salePop" role="dialog" aria-modal="true" aria-labelledby="salePopH" aria-describedby="salePopD">
+  <div class="slp-dim" id="salePopDim"></div>
+  <div class="slp-card" id="salePopCard" tabindex="-1">
+    <p class="slp-k">NOIR ATELIER · SALE</p>
+    <h2 class="slp-h" id="salePopH">1월 9일까지 <b>의류 10% 세일</b></h2>
+    <p class="slp-d" id="salePopD">~ 2027.01.09</p>
+    <div class="slp-btns">
+      <button type="button" class="slp-close" id="salePopClose">닫기</button>
+      <button type="button" class="slp-today" id="salePopToday">오늘 하루 보지 않기</button>
+    </div>
+  </div>
+</div>
+<script>
+/* 2027-01-01 지은님 지시: '1월 9일까지 의류 10% 세일' 첫 화면 팝업
+   - 한국 시간 2027-01-09 23:59:59 이후 자동 미노출
+   - [닫기] 이번 화면에서만 닫음 · [오늘 하루 보지 않기] 한국 날짜로 localStorage 저장(같은 날 재방문 미노출)
+   - 관리자(?admin=1) 화면에서는 띄우지 않음 */
+(function(){
+  "use strict";
+  var SALE_END = new Date('2027-01-09T23:59:59+09:00').getTime();
+  var KEY = 'sale_jan9_hide';
+  function kstDay(){ var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2); }
+  function boot(){
+    try {
+      if (Date.now() > SALE_END) return;
+      if (/[?&]admin=1(&|$)/.test(location.search)) return;
+      var el = document.getElementById('salePop'); if (!el) return;
+      try { if (localStorage.getItem(KEY) === kstDay()) return; } catch(e) {}
+      var body = document.body;
+      function hide(){ el.classList.remove('on'); body.classList.remove('slp-open'); }
+      function show(){ el.classList.add('on'); body.classList.add('slp-open');
+        var c = document.getElementById('salePopCard');
+        if (c && c.focus) { try { c.focus({preventScroll:true}); } catch(e) {} } }
+      document.getElementById('salePopClose').addEventListener('click', hide);
+      document.getElementById('salePopToday').addEventListener('click', function(){
+        try { localStorage.setItem(KEY, kstDay()); } catch(e) {} hide(); });
+      document.getElementById('salePopDim').addEventListener('click', hide);
+      document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && el.classList.contains('on')) hide(); });
+      setTimeout(show, 420);
+    } catch(e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+
 <div class="topbar" id="topbar">
-<div class="saletop" id="saleTop" role="note" aria-label="1월 9일까지 의류 10% 세일"><span class="st-tag">SALE</span><span class="st-t">1월 9일까지 의류 10% 세일</span></div>
-<script>/* 1월 9일까지 의류 10% 세일 — 한국 시간 2027-01-09 23:59:59가 지나면 배너를 자동으로 숨긴다 */!function(){try{if(Date.now()>new Date('2027-01-09T23:59:59+09:00').getTime()){var e=document.getElementById('saleTop');e&&e.parentNode&&e.parentNode.removeChild(e);document.documentElement.style.setProperty('--sale','0px')}}catch(_){}}();</script>
 <a class="topnote" href="#" data-k="kakao">
   <span class="tn-dot"></span>
   <span class="tn-t" id="tnMsg">사이트에 없는 상품도 사진만 주시면 찾아드립니다</span>
